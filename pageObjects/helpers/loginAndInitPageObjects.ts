@@ -76,11 +76,14 @@ async function loginAndInitPageObjects(browser: Browser, user: LoginUser): Promi
     await expect(postLoginHomePage.cartIconLink).toBeVisible();
 
     // save the authenticated session (cookies/localStorage) to disk so it can be reused
-    await context.storageState({ path: 'state.json' });
+        //old
+            //await context.storageState({ path: 'state.json' });
+    // new
+    await context.storageState({ path: '.auth/standard.json' });
 
     // spin up a second, separate context pre-loaded with that saved session —
     // this becomes the "real" context the test will actually interact with
-    const webContext = await browser.newContext({ storageState: 'state.json' });
+    const webContext = await browser.newContext({ storageState: '.auth/standard.json' });
     // open a fresh tab inside that new authenticated context
     page = await webContext.newPage();
     // rebuild the page objects so they're wired to this new page, not the old one
