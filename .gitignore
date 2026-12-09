@@ -7,3 +7,10 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 .auth/
+
+# Environment files (keep only the template)
+.env*
+!.env.example
+
+# macOS
+.DS_Store
