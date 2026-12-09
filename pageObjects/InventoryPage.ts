@@ -1,10 +1,10 @@
 //Login Page Objects for /inventory.html page
 
 import { expect, type Page, type Locator } from '@playwright/test';
-import { toMessage } from './errorUtils';
+import { toMessage } from '../utils/errorUtils';
 
 
-class LoggedInPage {
+class InventoryPage {
 
     readonly page: Page;
     readonly applogo: Locator;
@@ -12,7 +12,7 @@ class LoggedInPage {
     readonly hamburgerMenu: Locator;
     readonly hamburgerMenuLogout: Locator;
     readonly inventoryItemImages: Locator;
-    readonly invetoryItemText: Locator;
+    readonly inventoryItemText: Locator;
     readonly productSortItems: Locator;
     readonly addItemsToCartButtons: Locator;
     readonly removeItemsFromCartButtons: Locator;
@@ -28,7 +28,7 @@ class LoggedInPage {
         // Matches "LOGOUT", "Logout", or "logout" page.getByRole('link', { name: /logout/i });
         this.hamburgerMenuLogout =  page.locator('[data-test="logout-sidebar-link"]');
         this.inventoryItemImages = page.locator(".inventory_item a img[src^='/assets']");
-        this.invetoryItemText = page.locator(".inventory_item_name");
+        this.inventoryItemText = page.locator(".inventory_item_name");
         this.productSortItems = page.locator(".product_sort_container");
         this.addItemsToCartButtons = page.locator("button[id^='add-to-cart']");
         this.removeItemsFromCartButtons = page.locator("button[id^='remove-']");
@@ -75,10 +75,10 @@ class LoggedInPage {
         try {
             const itemInventory: (string | null)[] = [];
              // dont use length because its length hasnt been defined yet
-            const itemCount = await this.invetoryItemText.count();
+            const itemCount = await this.inventoryItemText.count();
 
             for (let i=0; i<itemCount; i++) {
-                const itemText = await this.invetoryItemText.nth(i).textContent();
+                const itemText = await this.inventoryItemText.nth(i).textContent();
                 itemInventory.push(itemText);
             }
 
@@ -210,4 +210,4 @@ class LoggedInPage {
 
 }
 
-export { LoggedInPage };
+export { InventoryPage };

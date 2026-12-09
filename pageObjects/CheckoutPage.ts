@@ -1,14 +1,14 @@
 //Checkout Step One Page Objects
 
 import type { Page, Locator } from '@playwright/test';
-import { checkoutPage } from '../tests/testData/checkoutPage';
-import { toMessage } from './errorUtils';
+import { checkoutPage } from '../test-data/static/checkout';
+import { toMessage } from '../utils/errorUtils';
 
 // which required field to leave empty; "null" (string, as in the original) leaves all three empty
 export type CheckoutField = 'firstName' | 'lastName' | 'postalCode' | 'null';
 
 
-class CheckOutPage1 {
+class CheckOutPage {
 
     readonly page: Page;
     readonly firstName: Locator;
@@ -30,7 +30,7 @@ class CheckOutPage1 {
 
     }
 
-    async chekoutStep1FieldValidation(fieldName: CheckoutField): Promise<void> {
+    async checkoutStep1FieldValidation(fieldName: CheckoutField): Promise<void> {
         try {
 
             await this.resetCheckoutFormFields();
@@ -58,7 +58,7 @@ class CheckOutPage1 {
             await this.continueButton.click();
 
         } catch (error) {
-            const message = `chekoutStep1FieldValidation failed: could not input some field value(s). ${toMessage(error)}`;
+            const message = `checkoutStep1FieldValidation failed: could not input some field value(s). ${toMessage(error)}`;
             console.error(message);
             throw new Error(message, { cause: error });
         }
@@ -96,4 +96,4 @@ class CheckOutPage1 {
 
 }
 
-export { CheckOutPage1 };
+export { CheckOutPage };

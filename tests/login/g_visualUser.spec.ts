@@ -1,4 +1,5 @@
-import { test, expect } from '../pageObjects/pageObjectFixtures';
+import { test, expect } from '../../fixtures';
+import { pageURL } from '../../test-data/static/pageURLs';
 
 
 /*
@@ -13,12 +14,12 @@ visual_user                   | Succeeds       | Purely cosmetic — several ico
 */
 
 
-// Enforce the specific locked out user context for this file
-test.use({ userType: 'visual_user' });
+// Run this file as the visual user (session saved by auth.setup.ts)
+test.use({ storageState: '.auth/visual.json' });
 
-test('Visual visual_user Visualization Problems', async ({ loggedInPage }) => {
-  const { userLoggedInPage } = loggedInPage;
+test('visual_user lands on the inventory page', async ({ page, inventoryPage }) => {
+  await page.goto(pageURL.INVENTORY_PAGE);
 
-  // This action might fail or behave strangely due to the account type
-  //await userLoggedInPage.addProblemItemToCart();
+  await expect(inventoryPage.applogo).toBeVisible();
+  await expect(inventoryPage.cartIconLink).toBeVisible();
 });
