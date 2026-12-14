@@ -98,6 +98,8 @@ export const loginData = {
     // base URL the login page navigates to
     BASE_URL: "https://www.saucedemo.com/",
 
+    // ...users is the spread operator. It takes every item (or property) from users and places them individually 
+    // into the new array or object you're building.
     ...users,
 
     invalid_user: {

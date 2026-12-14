@@ -21,4 +21,10 @@ test('Verify locked_out_user Remains on Log in Page', async ({ page, loginPage }
       loginData.locked_out_user.password
     );
   })
+
+  await test.step("Validate locked out user error message", async () => {
+    const errorMessage = await loginPage.getLoginErrorMessage();
+    console.log(errorMessage);
+    expect(loginData.locked_out_user_message.lockedOutUserErrorMessage).toEqual(errorMessage);
+  })
 })

@@ -29,6 +29,7 @@ test('error_user lands on the inventory page', async ({ page, inventoryPage }) =
   let windowText : string;
   let alertType : string;
   let alertMessage : string;
+  
 
 
   await test.step('Go to Invetory Page and Ensure User is On it', async () => {

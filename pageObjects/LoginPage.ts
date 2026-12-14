@@ -106,7 +106,7 @@ async login(username: string, password: string): Promise<void> {
 }
 
   async getLoginErrorMessage(fieldName?: InvalidLoginField): Promise<string | null> {
-    await this.goToLoginPage();
+    // await this.goToLoginPage();
     return this.invalidLoginByField(fieldName);
   }
 
