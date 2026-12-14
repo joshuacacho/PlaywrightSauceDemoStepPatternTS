@@ -1,6 +1,6 @@
 // testData/login.ts
 
-import type { LoginUser } from '../../pageObjects/types';
+import type { LoginUser } from '../../types/types';
 
 /*
 ====================================================================================================

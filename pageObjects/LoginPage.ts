@@ -4,7 +4,6 @@ import { expect, type Page, type Locator } from "@playwright/test";
 import { loginData } from "../test-data/static/login";
 import { performance } from "node:perf_hooks";
 import { pageURL } from "../test-data/static/pageURLs";
-import { toMessage } from "../utils/errorUtils";
 import type { LoginUser } from "../types/types";
 
 // loginData is indexed by username key (e.g. "standard_user") in performanceLogIn
@@ -20,7 +19,6 @@ export type InvalidLoginField =
   | "validLeadingSpace"
   | "validTrailingSpace"
   | "validLeadingTrailingSpaces"
-  | "validLeadingSpaces"
   | "validLeadingSpacesPassword"
   | "validTrailingSpacesPassword"
   | "validLeadTrailingSpacesPassword"
@@ -50,140 +48,64 @@ class LoginPage {
 
   //method to go to log in page
   async goToLoginPage(): Promise<void> {
-    try {
-      await this.page.goto("/");
-    } catch (error) {
-      console.error(error instanceof Error ? error.stack : error);
-      throw error;
-    }
+    await this.page.goto('/'); // navigate to sites home page
   }
 
-  //method to log in using user
-  async login(username: string, password: string): Promise<void> {
-    try {
-      await this.username.fill(username);
-      await this.password.fill(password);
-      await this.loginButton.click();
-    } catch (error) {
-      const message = `login failed: could not login users. ${toMessage(error)}`;
-      console.error(message);
-      throw new Error(message, { cause: error });
-    }
-  }
+//method to log in using user
+
+async login(username: string, password: string): Promise<void> {
+  await this.username.fill(username);
+  await this.password.fill(password);
+  await this.loginButton.click();
+}
 
   //method to test performance
   async performanceLogIn(username: string): Promise<number> {
-    try {
-      let duration = 0;
+    const user = users[username];
 
-      const start_duration = performance.now();
-      await this.login(users[username].username, users[username].password);
-      await expect(this.page).toHaveURL(pageURL.INVENTORY_PAGE);
-      duration = (performance.now() - start_duration) / 1000; //to return value in seconds
-      console.log(users[username].username + " " + duration);
+    const start = performance.now();
+    await this.login(user.username, user.password);
+    await expect(this.page).toHaveURL(pageURL.INVENTORY_PAGE);
+    const duration = (performance.now() - start) / 1000; // seconds
 
-      return duration;
-    } catch (error) {
-      const message = `login failed: could not login and time performane user. ${toMessage(error)}`;
-      console.error(message);
-      throw new Error(message, { cause: error });
-    }
+    console.log(`${user.username} ${duration}`);
+    return duration;
   }
 
   //method to test failed logins
-  async invalidLoginByField(
-    fieldName?: InvalidLoginField,
-  ): Promise<string | null> {
-    try {
-      let error: string | null = ""; //placeholder for error
+  async invalidLoginByField(fieldName?: InvalidLoginField): Promise<string | null> {
+  const std = loginData.standard_user;
+  const bad = loginData.invalid_user;
 
-      //combination using valid and invalid user data
-      if (fieldName == "name") {
-        await this.username.fill(loginData.invalid_user.username);
-      }
+  // each scenario = [username to type, password to type]; undefined means "leave empty"
+  const scenarios: Record<NonNullable<InvalidLoginField>, [string?, string?]> = {
+    name:                            [bad.username, undefined],
+    password:                        [undefined, bad.password],
+    loginInvalidUser:                [bad.username, bad.password],
+    validUpperCaseSensitive:         [std.username.toUpperCase(), std.password],
+    validMixedCaseSensitive:         [loginData.mixed_case_sensitive.usernameMixedCase, std.password],
+    validLeadingSpace:               [` ${std.username}`, std.password],
+    validTrailingSpace:              [`${std.username} `, std.password],
+    validLeadingTrailingSpaces:      [` ${std.username} `, std.password],
+    validLeadingSpacesPassword:      [std.username, ` ${std.password}`],
+    validTrailingSpacesPassword:     [std.username, `${std.password} `],
+    validLeadTrailingSpacesPassword: [std.username, ` ${std.password} `],
+  };
 
-      if (fieldName == "password") {
-        await this.password.fill(loginData.invalid_user.password);
-      }
+  // null/undefined fieldName = leave both fields empty
+  const [user, pass] = fieldName ? scenarios[fieldName] : [undefined, undefined];
 
-      if (fieldName == "loginInvalidUser") {
-        await this.username.fill(loginData.invalid_user.username);
-        await this.password.fill(loginData.invalid_user.password);
-      }
+  if (user !== undefined) await this.username.fill(user);
+  if (pass !== undefined) await this.password.fill(pass);
 
-      if (fieldName == null) {
-        // intentionally left blank: leave both fields empty to test the "no username/password" case.
-      }
+  await this.loginButton.click();
 
-      // Case Sensitivity Tests
-      if (fieldName == "validUpperCaseSensitive") {
-        await this.username.fill(
-          loginData.standard_user.username.toUpperCase(),
-        );
-        await this.password.fill(loginData.standard_user.password);
-      }
+  // wait until the error banner actually has content, then read it
+  await expect(this.multiUserError).not.toBeEmpty();
+  return this.multiUserError.textContent();
+}
 
-      if (fieldName == "validMixedCaseSensitive") {
-        await this.username.fill(
-          loginData.mixed_case_sensitive.usernameMixedCase,
-        );
-        await this.password.fill(loginData.standard_user.password);
-      }
-
-      // Boundary Tests
-      if (fieldName == "validLeadingSpace") {
-        await this.username.fill(" " + loginData.standard_user.username);
-        await this.password.fill(loginData.standard_user.password);
-      }
-
-      if (fieldName == "validTrailingSpace") {
-        await this.username.fill(loginData.standard_user.username + " ");
-        await this.password.fill(loginData.standard_user.password);
-      }
-
-      if (fieldName == "validLeadingTrailingSpaces") {
-        await this.username.fill(" " + loginData.standard_user.username + " ");
-        await this.password.fill(loginData.standard_user.password);
-      }
-
-      if (fieldName == "validLeadingSpaces") {
-        await this.username.fill(" " + loginData.standard_user.username + " ");
-        await this.password.fill(loginData.standard_user.password);
-      }
-
-      if (fieldName == "validLeadingSpacesPassword") {
-        await this.username.fill(loginData.standard_user.username);
-        await this.password.fill(" " + loginData.standard_user.password);
-      }
-
-      if (fieldName == "validTrailingSpacesPassword") {
-        await this.username.fill(loginData.standard_user.username);
-        await this.password.fill(loginData.standard_user.password + " ");
-      }
-
-      if (fieldName == "validLeadTrailingSpacesPassword") {
-        await this.username.fill(loginData.standard_user.username);
-        await this.password.fill(" " + loginData.standard_user.password + " ");
-      }
-
-      await this.loginButton.click();
-
-      // Force to wait until the text box actually populates with content
-      await expect(this.multiUserError).not.toBeEmpty();
-
-      error = await this.multiUserError.textContent();
-
-      return error;
-    } catch (error) {
-      const message = `invalidLoginByField failed: could not perform invalid login. ${toMessage(error)}`;
-      console.error(message);
-      throw new Error(message, { cause: error });
-    }
-  }
-
-  async getLoginErrorMessage(
-    fieldName?: InvalidLoginField,
-  ): Promise<string | null> {
+  async getLoginErrorMessage(fieldName?: InvalidLoginField): Promise<string | null> {
     await this.goToLoginPage();
     return this.invalidLoginByField(fieldName);
   }
