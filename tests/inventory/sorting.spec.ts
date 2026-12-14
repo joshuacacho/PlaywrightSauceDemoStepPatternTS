@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
-import { sorted_lists } from '../../test-data/static/sortedItems';
+import { sorted_lists } from '../../test-data/static/sortedLists';
 
 test('Verify Sort Selection for Items on Inventory Page', async ({ page, inventoryPage }) => {
 
