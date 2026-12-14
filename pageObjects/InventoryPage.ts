@@ -15,6 +15,7 @@ class InventoryPage {
     readonly productSortItems: Locator;
     readonly addItemsToCartButtons: Locator;
     readonly removeItemsFromCartButtons: Locator;
+    readonly inventoryItemPrices: Locator;
 
     constructor(page: Page) {
         //activates browser for the entire page
@@ -31,6 +32,7 @@ class InventoryPage {
         this.productSortItems = page.locator(".product_sort_container");
         this.addItemsToCartButtons = page.locator("button[id^='add-to-cart']");
         this.removeItemsFromCartButtons = page.locator("button[id^='remove-']");
+        this.inventoryItemPrices = page.locator(".inventory_item_price");
 
     }
 

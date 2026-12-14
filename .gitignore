@@ -7,6 +7,7 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 .auth/
+screenshots/
 
 # Environment files (keep only the template)
 .env*

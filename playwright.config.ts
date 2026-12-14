@@ -36,11 +36,21 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
     baseURL: getEnvironment().baseURL,
+    viewport : { width: 1280, height: 720},
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     //setting headless to false to see the browser action
     headless: false,
+  },
+
+  // for expect assertion we can do things to ensure our pages match when doing full screenshot
+  expect: {
+    toHaveScreenshot: {
+      stylePath: './screenshot.css',   // hides the scrollbar
+      animations: 'disabled',          // already the default, but explicit
+      maxDiffPixelRatio: 0.01,         // small tolerance for anti-aliasing
+    },
   },
 
   /* Configure projects for major browsers */
