@@ -1,6 +1,9 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
 import { sorted_lists } from '../../test-data/static/sortedLists';
+import { authState } from '../../test-data/static/authStates';
+
+test.use( {storageState: authState.standard} );
 
 test('Verify Sort Selection for Items on Inventory Page', async ({ page, inventoryPage }) => {
 

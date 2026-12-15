@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { authState } from './test-data/static/authStates';
 
 
 /**
@@ -62,7 +63,7 @@ export default defineConfig({
     },
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], storageState: '.auth/standard.json' },
+      use: { ...devices['Desktop Chrome'], storageState: authState.standard },
       dependencies: ['setup'],
     },
 

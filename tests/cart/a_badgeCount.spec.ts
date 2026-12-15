@@ -1,10 +1,13 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
+import { authState } from '../../test-data/static/authStates';
 
 /*
 11. Cart badge count: add items, assert the badge increments; remove items,
 assert it decrements or disappears at 0.
 */
+
+test.use( {storageState: authState.standard} );
 
 test('Verify Badge Count Increment Decrement and 0 Items', async ({ page, inventoryPage }) => {
 

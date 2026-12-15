@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
 import fs from 'fs'
+import { authState } from '../../test-data/static/authStates';
 
 // read once: hides the scrollbar so both screenshots have the same width
 const hideScrollbarCss = fs.readFileSync('screenshot.css', 'utf-8');
@@ -16,7 +17,7 @@ test.describe('Visual Regression: Inventory Page', () => {
     let visualScreenshot : Buffer = Buffer.alloc(0);
 
     await test.step('Grab standard user full-screen baseline image', async () => {
-      const standardContext = await browser.newContext({ baseURL, storageState: '.auth/standard.json' });
+      const standardContext = await browser.newContext({ baseURL, storageState: authState.standard });
       const standardPage = await standardContext.newPage();
 
       await standardPage.goto(pageURL.INVENTORY_PAGE);
@@ -33,7 +34,7 @@ test.describe('Visual Regression: Inventory Page', () => {
     });
 
     await test.step('Grab visual user full-screen image', async () => {
-      const visualContext = await browser.newContext({ baseURL, storageState: '.auth/visual.json' });
+      const visualContext = await browser.newContext({ baseURL, storageState: authState.visual  });
       const visualPage = await visualContext.newPage();
 
       await visualPage.goto(pageURL.INVENTORY_PAGE);

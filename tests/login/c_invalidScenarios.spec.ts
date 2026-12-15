@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { loginData } from '../../test-data/static/login';
+import { authState } from '../../test-data/static/authStates';
 
 /*
 3. Wrong password / wrong username / empty fields: three separate negative cases.
@@ -9,7 +10,7 @@ import { loginData } from '../../test-data/static/login';
 */
 
 // Start logged out: every case begins on the login page
-test.use({ storageState: { cookies: [], origins: [] } });
+test.use({ storageState:authState.loggedOut });
 
 const messages = loginData.invalid_login_message;
 

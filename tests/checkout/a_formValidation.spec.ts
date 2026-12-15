@@ -1,11 +1,14 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
 import { checkoutPage as checkoutData } from '../../test-data/static/checkout';
+import { authState } from '../../test-data/static/authStates';
 
 /*
 12. Checkout form validation: empty first name / last name / postal code.
 Does it block submission with the right error per missing field?
 */
+
+test.use( {storageState: authState.standard} );
 
 test('Verify Checkout Cart Information All Fields', async ({ page, inventoryPage, cartPage, checkoutPage }) => {
 

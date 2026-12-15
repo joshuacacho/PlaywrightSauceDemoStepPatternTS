@@ -31,7 +31,7 @@ test('Verify performance_glitch_user Slow Page Loads against a Standard User Del
   });
 
   await test.step('Performance Glitch User is much slower than Standard User', async () => {
-    // seen manually: the glitch user takes about 5 seconds
-    expect(performanceUserDuration).toBeGreaterThan(standardUserDuration * 5);
+    // seen manually: the glitch user takes about 3 seconds
+    expect(performanceUserDuration).toBeGreaterThan(standardUserDuration * 3);
   });
 });

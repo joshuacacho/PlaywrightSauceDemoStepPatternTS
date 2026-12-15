@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { loginData } from '../../test-data/static/login';
 import { pageURL } from '../../test-data/static/pageURLs';
+import { authState } from '../../test-data/static/authStates';
 
 /*
 6. Logout then back-button: after logout, does hitting browser back expose the
@@ -8,11 +9,9 @@ inventory page from cache, or does it correctly redirect to login?
 A classic session-security gap many apps get wrong.
 */
 
-test('Standard User Logging with Navigating Back to Log in Page and Selecting Log in Button', async ({
-  page,
-  inventoryPage,
-  loginPage,
-}) => {
+test.use( {storageState: authState.standard} );
+
+test('Standard User Logging with Navigating Back to Log in Page and Selecting Log in Button', async ({page,inventoryPage,loginPage,}) => {
 
   await test.step('Standard user lands on the Inventory Page', async () => {
     await page.goto(pageURL.INVENTORY_PAGE);

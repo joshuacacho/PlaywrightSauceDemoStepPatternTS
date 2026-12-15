@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
 import { inventoryImages } from '../../test-data/static/inventoryImages';
+import { authState } from '../../test-data/static/authStates';
 
 /*
 User         | Login    | Known behavior / bugs
@@ -24,7 +25,7 @@ real product images.
 const validImages = Object.values(inventoryImages.valid_images);
 
 test.describe('problem_user', () => {
-  test.use({ storageState: '.auth/problem.json' });
+  test.use({ storageState: authState.problem });
 
   test('images should be broken for problem_user', async ({ page, inventoryPage }) => {
     await page.goto(pageURL.INVENTORY_PAGE);
@@ -39,7 +40,7 @@ test.describe('problem_user', () => {
 });
 
 test.describe('standard_user', () => {
-  test.use({ storageState: '.auth/standard.json' });
+   test.use({ storageState: authState.standard });
 
   test('images should be valid for standard_user', async ({ page, inventoryPage }) => {
     await page.goto(pageURL.INVENTORY_PAGE);

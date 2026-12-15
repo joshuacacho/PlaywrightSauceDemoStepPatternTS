@@ -2,6 +2,7 @@ import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
 import { sorted_lists } from '../../test-data/static/sortedLists';
 import { InventoryPage } from '../../pageObjects/InventoryPage';
+import { authState } from '../../test-data/static/authStates';
 
 /*
 User       | Login    | Known behavior / bugs
@@ -20,7 +21,7 @@ error_user | Succeeds | Sorting is broken, shows an error notification.
 */
 
 // Run this file as error_user (session saved by auth.setup.ts)
-test.use({ storageState: '.auth/error.json' });
+ test.use({ storageState: authState.error });
 
  
 
