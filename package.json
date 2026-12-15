@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+     "//typecheck": "A typecheck script is a shortcut in package.json that runs the TypeScript compiler in check-only mode, so you can type npm run typecheck instead of remembering npx tsc --noEmit. No output means no type errors. Any output lists real problems with file and line.",
+    "typecheck": "tsc --noEmit" 
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

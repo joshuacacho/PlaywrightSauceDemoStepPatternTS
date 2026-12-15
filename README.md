@@ -56,3 +56,22 @@ npx playwright show-report
 - Include every variable the code needs (`process.env.X` or `requireEnv('X')`), so the file stays the single list of what's required. When you add a new variable to the code, add it to `.env.example` too.
 - Use empty values or obvious placeholders (`SAUCE_PASSWORD=`, `API_KEY=your-key-here`), never real credentials.
 - For SauceDemo, `secret_sauce` is a public demo password, so putting it as the value would be harmless, but leaving it blank keeps the habit right for real apps.
+
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run typecheck` | Type-checks the project. No output means no type errors; any output is a list of real problems with file and line. |
+
+## Commands you use regularly
+
+| Command | Purpose |
+|---|---|
+| `npx playwright test` | Run everything (4 setup + specs) |
+| `npx playwright test <file> --no-deps` | Run one spec, reusing saved sessions |
+| `npx playwright test --repeat-each=3` | Prove there's no flakiness |
+| `TEST_EXECUTION_ENVIRONMENT=dev npx playwright test` | Run against another environment |
+| `npm run typecheck` | Type-check without running |
+| npm run typecheck && npx playwright test | Run both typecheck and all tests |
+

@@ -14,7 +14,10 @@ import path from 'path';
 import { getEnvironment } from './config/environments';
 
 const envName = process.env.TEST_EXECUTION_ENVIRONMENT || 'qa';
-dotenv.config({ path: path.resolve(__dirname, `.env.${envName}`) });
+dotenv.config({ 
+  path: path.resolve(__dirname, `.env.${envName}`) ,
+  quiet: true // is an option for dotenv.config(...) that silences dotenv's startup log message. ◇ injected env (0) from .env.qa
+});
 
 /**
  * See https://playwright.dev/docs/test-configuration.
