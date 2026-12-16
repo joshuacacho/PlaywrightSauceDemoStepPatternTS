@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { loginData } from '../../test-data/static/login';
 import { pageURL } from '../../test-data/static/pageURLs';
+import { authState } from '../../test-data/static/authStates';
 
 /*
 7. Direct URL access while unauthenticated: can you navigate straight to
@@ -8,7 +9,7 @@ import { pageURL } from '../../test-data/static/pageURLs';
 */
 
 // Start logged out: no saved session
-test.use({ storageState: { cookies: [], origins: [] } });
+test.use({ storageState: authState.loggedOut });
 
 test('Attempt Direct URL Access via Unauthenticated Access', async ({ page, loginPage }) => {
 

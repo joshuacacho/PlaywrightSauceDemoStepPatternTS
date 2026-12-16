@@ -1,4 +1,5 @@
 import { test, expect } from '../../fixtures';
+import { authState } from '../../test-data/static/authStates';
 
 /*
 User                    | Login    | Known behavior / bugs
@@ -13,7 +14,7 @@ load-time behavior, contrasted against standard_user's speed.
 */
 
 // Start logged out: this test performs the logins itself
-test.use({ storageState: { cookies: [], origins: [] } });
+test.use({ storageState: authState.loggedOut });
 
 test('Verify performance_glitch_user Slow Page Loads against a Standard User Delta Login Time', async ({ loginPage }) => {
 
@@ -32,6 +33,6 @@ test('Verify performance_glitch_user Slow Page Loads against a Standard User Del
 
   await test.step('Performance Glitch User is much slower than Standard User', async () => {
     // seen manually: the glitch user takes about 3 seconds
-    expect(performanceUserDuration).toBeGreaterThan(standardUserDuration * 3);
+    expect(performanceUserDuration).toBeGreaterThan(standardUserDuration * 5);
   });
 });
