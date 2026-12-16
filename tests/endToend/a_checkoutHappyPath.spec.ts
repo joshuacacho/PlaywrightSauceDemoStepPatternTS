@@ -1,8 +1,14 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
 import { authState } from '../../test-data/static/authStates';
-import { products } from '../../test-data/static/products'
-import { checkoutUserData, orderConfirmText } from '../../test-data/static/checkout'
+import { products } from '../../test-data/static/products';
+import { checkoutUserData, orderConfirmText } from '../../test-data/static/checkout';
+
+/*
+End-to-end happy path: proves the full purchase flow completes.
+Content validation (cart items, totals, field errors) lives in separate focused specs.
+*/
+
 
 test.use( {storageState: authState.standard} );
 
@@ -13,16 +19,15 @@ test("End to End Full Checkout Happy Path", async ( {page , inventoryPage, cartP
     })
 
     await test.step("Inventory Page - Add specific items to the cart", async () => {
-        // await inventoryPage.addRandomItemsToCart(3);
         await inventoryPage.addItemsToCartByName([products.backpack, products.fleeceJacket,products.onesie]);
     })
 
-    await test.step("Inventory Page - Select checkout link", async () => {
+    await test.step("Inventory Page - Select Cart Icon Link", async () => {
         await inventoryPage.cartIconLink.click();
         await expect(page).toHaveURL(pageURL.CART_PAGE);
     })
 
-    await test.step("Your Cart Page - Select Checkout Button ", async () => {
+    await test.step("Your Cart Page - Select Checkout Button", async () => {
         await cartPage.checkoutButton.click();
         await expect(page).toHaveURL(pageURL.CHECKOUT_PAGE);
     })
