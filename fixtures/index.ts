@@ -3,12 +3,16 @@ import { LoginPage } from '../pageObjects/LoginPage';
 import { InventoryPage } from '../pageObjects/InventoryPage';
 import { CartPage } from '../pageObjects/CartPage';
 import { CheckOutPage } from '../pageObjects/CheckoutPage';
+import { CheckoutOverviewPage } from '../pageObjects/CheckoutOverviewPage';
+import { CheckoutCompletePage } from '../pageObjects/CheckoutCompletePage';
 
 type Fixtures = {
   loginPage: LoginPage;
   inventoryPage: InventoryPage;
   cartPage: CartPage;
   checkoutPage: CheckOutPage;
+  checkoutOverviewPage: CheckoutOverviewPage;
+  checkoutCompletePage: CheckoutCompletePage
 };
 
 export const test = base.extend<Fixtures>({
@@ -16,6 +20,8 @@ export const test = base.extend<Fixtures>({
   inventoryPage: async ({ page }, use) => { await use(new InventoryPage(page)); },
   cartPage:      async ({ page }, use) => { await use(new CartPage(page)); },
   checkoutPage:  async ({ page }, use) => { await use(new CheckOutPage(page)); },
+  checkoutOverviewPage:  async ({ page }, use) => { await use(new CheckoutOverviewPage(page)); },
+  checkoutCompletePage:  async ({ page }, use) => { await use(new CheckoutCompletePage(page)); },
 });
 
 export { expect } from '@playwright/test';

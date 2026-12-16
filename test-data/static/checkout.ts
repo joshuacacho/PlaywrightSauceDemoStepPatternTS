@@ -14,3 +14,13 @@ export const checkoutPage = {
     }
 
 };
+
+export const checkoutUserData = {
+  firstName: 'test',
+  lastName: 'test',
+  postalCode: '92116',
+} as const;
+
+export const orderConfirmText = {
+    orderConfirmationMessage: 'Thank you for your order!'
+}

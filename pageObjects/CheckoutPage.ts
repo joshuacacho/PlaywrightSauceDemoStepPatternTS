@@ -30,6 +30,12 @@ class CheckOutPage {
 
     }
 
+    async checkoutUserInformation(firstName : string, lastName : string, postalCode : string): Promise<void> {
+        await this.firstName.fill(firstName);
+        await this.lastName.fill(lastName);
+        await this.postalCode.fill(postalCode);
+    }
+
     async checkoutStep1FieldValidation(fieldToLeaveEmpty: CheckoutField): Promise<void> {
         const data = checkoutPage.cp_invalid_user_data;
 
