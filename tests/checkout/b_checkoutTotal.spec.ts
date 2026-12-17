@@ -38,30 +38,30 @@ test("Checkout Item Total Is Charging User Correct Price", async ({page, invento
         await expect(page).toHaveURL(pageURL.CHECKOUT_OVERVIEW_PAGE)
     })
 
-    await test.step("Checkout Overview Page - Validate Total Checkout Price Matches Price Total - Item Price", async () => {
+    await test.step("Checkout Overview Page - Validate Total Checkout  - Item Total", async () => {
 
         totalItemPrices = await checkoutOverviewPage.calculateCheckoutItemsTotal();
 
         const itemTotalText = await checkoutOverviewPage.itemTotal.innerText();
-        itemsTotal = itemTotalText.split("Item total: $")[1]; // grab second item indexed
+        itemsTotal = itemTotalText.split("Item total: $")[1]; // text after the label
 
         expect(totalItemPrices).toBeCloseTo(parseFloat(itemsTotal),2); //parseFloat for decimal points
        
     })
 
-    await test.step("Checkout Overview Page - Validate Total Checkout Tax Prices - Total Tax ", async () => {
+    await test.step("Checkout Overview Page - Validate Total Checkout - Total Tax ", async () => {
         
         const itemsTotalTax = await checkoutOverviewPage.tax.innerText();
-        totalTax = itemsTotalTax.split("Tax: $")[1]; // grab second item indexed
+        totalTax = itemsTotalTax.split("Tax: $")[1]; // text after the label
     
         expect(totalTax).toEqual((parseFloat(itemsTotal) * taxRate.standard).toFixed(2));
         
     })
 
-    await test.step("Checkout Overview Page - Validate Total Checkout Price - Item Total + Total Tax ", async () => {
+    await test.step("Checkout Overview Page - Validate Total Checkout  - Item Total + Total Tax ", async () => {
         
         const grandTotal = await checkoutOverviewPage.total.innerText();
-        const total = grandTotal.split("Total: $")[1]; // grab second item indexed
+        const total = grandTotal.split("Total: $")[1]; // text after the label
        
         expect(parseFloat(total)).toBeCloseTo(parseFloat(totalTax) + totalItemPrices,2);  //parseFloat for decimal points
         
