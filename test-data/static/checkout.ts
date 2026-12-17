@@ -24,3 +24,7 @@ export const checkoutUserData = {
 export const orderConfirmText = {
     orderConfirmationMessage: 'Thank you for your order!'
 }
+
+export const taxRate = {
+    standard: .08
+}

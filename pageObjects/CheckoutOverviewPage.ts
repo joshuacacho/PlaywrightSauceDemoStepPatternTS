@@ -10,6 +10,8 @@ class CheckoutOverviewPage {
     readonly prodDescription: Locator;
     readonly prodPrice: Locator;
     readonly itemTotal: Locator;
+    readonly tax: Locator;
+    readonly total: Locator;
 
 
     constructor(page: Page) {
@@ -20,6 +22,8 @@ class CheckoutOverviewPage {
         this.prodDescription = page.locator(".inventory_item_name");
         this.prodPrice = page.locator(".inventory_item_price");
         this.itemTotal = page.locator(".summary_subtotal_label");
+        this.tax = page.locator(".summary_tax_label");
+        this.total = page.locator(".summary_total_label");
     }
 
     async validateCheckOutItem(product: {name: string; price: string}) {
@@ -28,6 +32,22 @@ class CheckoutOverviewPage {
         await expect(row.locator(this.prodDescription)).toHaveText(product.name);
         await expect(row.locator(this.prodPrice)).toHaveText(product.price);
     }
+
+    async calculateCheckoutItemsTotal(): Promise<number> {
+       const itemCheckoutPrices = await this.cartItemCard.locator(this.prodPrice).allInnerTexts();
+       const finalPrices = itemCheckoutPrices.map((price) => Number(price.replace('$',''))); // remove dollar sign
+       //console.log(finalPrices);
+
+       let total = 0;
+       for(let i=0; i<finalPrices.length;i++) {
+            total = total + finalPrices[i];
+       }
+
+       //console.log(total);
+       return total;
+    }
+
+     
 }
 
 export { CheckoutOverviewPage }
