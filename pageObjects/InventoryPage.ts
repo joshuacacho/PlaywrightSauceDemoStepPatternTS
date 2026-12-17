@@ -5,6 +5,7 @@ import { expect, type Page, type Locator } from "@playwright/test";
 class InventoryPage {
   readonly page: Page;
   readonly applogo: Locator;
+  readonly cartIconBadge: Locator;
   readonly cartIconLink: Locator;
   readonly hamburgerMenu: Locator;
   readonly hamburgerMenuLogout: Locator;
@@ -22,6 +23,7 @@ class InventoryPage {
 
     //define items that need to be used to. log in
     this.applogo = page.locator(".app_logo");
+    this.cartIconBadge = page.locator(".shopping_cart_badge");
     this.cartIconLink = page.locator(".shopping_cart_link");
     this.hamburgerMenu = page.getByRole("button", { name: "Open Menu" });
     // Matches "LOGOUT", "Logout", or "logout" page.getByRole('link', { name: /logout/i });
@@ -60,7 +62,7 @@ class InventoryPage {
     await this.productSortItems.selectOption(selection);
   }
 
-  async addItemsToCartByName(itemsToAdd: string[]): Promise<void> {
+  async addItemsToCartByName(itemsToAdd: string[]): Promise<number> {
 
     await expect(this.inventoryItemText.first()).toBeVisible();
 
@@ -72,6 +74,8 @@ class InventoryPage {
         await expect(addButton, `No "Add to cart" button found for "${item}"`).toBeVisible();
         await addButton.click();
     }
+
+    return itemsToAdd.length;
 
   }
 

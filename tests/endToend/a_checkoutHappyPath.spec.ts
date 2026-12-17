@@ -19,7 +19,7 @@ test("End to End Full Checkout Happy Path", async ( {page , inventoryPage, cartP
     })
 
     await test.step("Inventory Page - Add specific items to the cart", async () => {
-        await inventoryPage.addItemsToCartByName([products.backpack, products.fleeceJacket,products.onesie]);
+        await inventoryPage.addItemsToCartByName([products.backpack.name, products.fleeceJacket.name,products.onesie.name]);
     })
 
     await test.step("Inventory Page - Select Cart Icon Link", async () => {
