@@ -9,6 +9,7 @@ class InventoryPage {
   readonly cartIconLink: Locator;
   readonly hamburgerMenu: Locator;
   readonly hamburgerMenuLogout: Locator;
+  readonly inventoryItemName: Locator;
   readonly inventoryItemImages: Locator;
   readonly inventoryItemText: Locator;
   readonly productSortItems: Locator;
@@ -28,6 +29,7 @@ class InventoryPage {
     this.hamburgerMenu = page.getByRole("button", { name: "Open Menu" });
     // Matches "LOGOUT", "Logout", or "logout" page.getByRole('link', { name: /logout/i });
     this.hamburgerMenuLogout = page.locator('[data-test="logout-sidebar-link"]',);
+    this.inventoryItemName = page.getByTestId("inventory-item-name");
     this.inventoryItemImages = page.locator(".inventory_item a img[src^='/assets']",);
     this.inventoryItemText = page.locator(".inventory_item_name");
     this.productSortItems = page.locator(".product_sort_container");
@@ -40,6 +42,10 @@ class InventoryPage {
   async logOutUser(): Promise<void> {
     await this.hamburgerMenu.click();
     await this.hamburgerMenuLogout.click();
+  }
+
+  async selectProductName(item: string): Promise<void> {
+    await this.inventoryItemName.getByText(item, {exact : true}).click();
   }
 
   async getAllImages(): Promise<(string | null)[]> {

@@ -46,6 +46,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     //setting headless to false to see the browser action
     headless: false,
+    testIdAttribute: "data-test", // for product inventory details
   },
 
   // for expect assertion we can do things to ensure our pages match when doing full screenshot

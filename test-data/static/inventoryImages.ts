@@ -1,4 +1,4 @@
-//testData/inventoryImages.ts
+//testData/static/inventoryImages.ts
     //going left to right top to bottom
 export const inventoryImages = {
 

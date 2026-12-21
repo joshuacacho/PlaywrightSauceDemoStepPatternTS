@@ -1,4 +1,4 @@
-// testData/login.ts
+// testData/static/login.ts
 
 import type { LoginUser } from '../../types/types';
 
