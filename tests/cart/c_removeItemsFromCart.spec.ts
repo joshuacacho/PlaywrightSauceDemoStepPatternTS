@@ -35,7 +35,7 @@ test("Remove Items From Cart", async ( { page, inventoryPage, cartPage }) => {
         await cartPage.removeCartItem(products.bikelight)
     })
 
-    await test.step("Cart Page - Validate Count After Removal of One Item", async () => {
+    await test.step("Cart Page - Validate Count After Removal gi push of One Item", async () => {
        await expect(cartPage.cartItemCard).toHaveCount(1);
        await cartPage.validateCartItem(products.backpack); // ensure backpack item remains in cart
     })
