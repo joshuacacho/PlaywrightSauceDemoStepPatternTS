@@ -1,6 +1,7 @@
 //Login Page Objects for /inventory.html page
 
 import { expect, type Page, type Locator } from "@playwright/test";
+import { pageURL } from '../test-data/static/pageURLs'
 
 class InventoryPage {
   readonly page: Page;
@@ -17,6 +18,7 @@ class InventoryPage {
   readonly removeItemsFromCartButtons: Locator;
   readonly inventoryItemPrices: Locator;
   readonly inventoryItemCard: Locator;
+  readonly addToCartButton: Locator;
 
   constructor(page: Page) {
     //activates browser for the entire page
@@ -36,7 +38,9 @@ class InventoryPage {
     this.addItemsToCartButtons = page.locator("button[id^='add-to-cart']");
     this.removeItemsFromCartButtons = page.locator("button[id^='remove-']");
     this.inventoryItemPrices = page.locator(".inventory_item_price");
-    this.inventoryItemCard = page.locator(".inventory_item")
+    this.inventoryItemCard = page.locator(".inventory_item");
+    this.addToCartButton = page.getByRole('button', { name : 'Add to Cart'});
+
   }
 
   async logOutUser(): Promise<void> {
@@ -74,7 +78,7 @@ class InventoryPage {
 
     for (const item of itemsToAdd) {
         const productCard = this.inventoryItemCard.filter({has: this.page.getByText(item, { exact: true }),});
-        const addButton = productCard.getByRole('button', { name: 'Add to cart' });
+        const addButton = productCard.locator(this.addToCartButton);
 
         // check the button associated with the items to click is visible and click it, otherwise throw error
         await expect(addButton, `No "Add to cart" button found for "${item}"`).toBeVisible();
@@ -100,7 +104,7 @@ class InventoryPage {
 
   async removeItemsFromCart(itemsToRemove: number): Promise<void> {
     await this.cartIconLink.click();
-    await expect(this.page).toHaveURL(/cart\.html/);
+    await expect(this.page).toHaveURL(pageURL.CART_PAGE);
     await expect(this.removeItemsFromCartButtons.first()).toBeVisible();
 
     for (let i = 0; i < itemsToRemove; i++) {
@@ -117,7 +121,7 @@ class InventoryPage {
 
   async removeAllItemsFromCart(): Promise<void> {
     await this.cartIconLink.click();
-    await expect(this.page).toHaveURL(/cart\.html/);
+    await expect(this.page).toHaveURL(pageURL.CART_PAGE);
 
     let remaining = await this.removeItemsFromCartButtons.count();
 
