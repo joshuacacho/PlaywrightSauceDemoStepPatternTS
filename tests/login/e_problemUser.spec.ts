@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
-import { inventoryImages } from '../../test-data/static/inventoryImages';
+import { inventoryImages } from '../../test-data/static/inventory';
 import { authState } from '../../test-data/static/authStates';
 
 /*

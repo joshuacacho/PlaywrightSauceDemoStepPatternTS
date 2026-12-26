@@ -3,8 +3,6 @@ import { pageURL } from '../../test-data/static/pageURLs';
 import { authState } from '../../test-data/static/authStates';
 import { products } from '../../test-data/static/products';
 
-
-
 /*
 Remove from cart on the cart page and "Continue Shopping"
 */

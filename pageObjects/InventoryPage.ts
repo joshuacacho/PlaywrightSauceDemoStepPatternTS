@@ -1,7 +1,7 @@
 //Login Page Objects for /inventory.html page
 
 import { expect, type Page, type Locator } from "@playwright/test";
-import { pageURL } from '../test-data/static/pageURLs'
+
 
 class InventoryPage {
   readonly page: Page;
@@ -9,16 +9,14 @@ class InventoryPage {
   readonly cartIconBadge: Locator;
   readonly cartIconLink: Locator;
   readonly hamburgerMenu: Locator;
-  readonly hamburgerMenuLogout: Locator;
   readonly inventoryItemName: Locator;
   readonly inventoryItemImages: Locator;
   readonly inventoryItemText: Locator;
   readonly productSortItems: Locator;
-  readonly addItemsToCartButtons: Locator;
-  readonly removeItemsFromCartButtons: Locator;
   readonly inventoryItemPrices: Locator;
   readonly inventoryItemCard: Locator;
   readonly addToCartButton: Locator;
+  readonly buttonsInventory: Locator;
 
   constructor(page: Page) {
     //activates browser for the entire page
@@ -29,23 +27,22 @@ class InventoryPage {
     this.cartIconBadge = page.locator(".shopping_cart_badge");
     this.cartIconLink = page.locator(".shopping_cart_link");
     this.hamburgerMenu = page.getByRole("button", { name: "Open Menu" });
-    // Matches "LOGOUT", "Logout", or "logout" page.getByRole('link', { name: /logout/i });
-    this.hamburgerMenuLogout = page.locator('[data-test="logout-sidebar-link"]',);
+    /*
+      oh gotcha so if tag name is button its a button OR if it has another other tag element like a but contains a role=button then also treat it as a button?
+    */
     this.inventoryItemName = page.getByTestId("inventory-item-name");
     this.inventoryItemImages = page.locator(".inventory_item a img[src^='/assets']",);
     this.inventoryItemText = page.locator(".inventory_item_name");
     this.productSortItems = page.locator(".product_sort_container");
-    this.addItemsToCartButtons = page.locator("button[id^='add-to-cart']");
-    this.removeItemsFromCartButtons = page.locator("button[id^='remove-']");
     this.inventoryItemPrices = page.locator(".inventory_item_price");
     this.inventoryItemCard = page.locator(".inventory_item");
     this.addToCartButton = page.getByRole('button', { name : 'Add to Cart'});
+    this.buttonsInventory = page.locator(".btn_inventory"); //returns all buttons within each item card on page
 
   }
 
   async logOutUser(): Promise<void> {
-    await this.hamburgerMenu.click();
-    await this.hamburgerMenuLogout.click();
+    await this.selectHamburgerMenuItem("Logout");
   }
 
   async selectProductName(item: string): Promise<void> {
@@ -90,52 +87,39 @@ class InventoryPage {
   }
 
   async addRandomItemsToCart(itemsToAdd: number): Promise<void> {
+
+    await expect(this.addToCartButton.first()).toBeVisible();
+
     for (let i = 0; i < itemsToAdd; i++) {
-      const available = await this.addItemsToCartButtons.count();
+      const available = await this.addToCartButton.count();
       if (available === 0) {
         throw new Error(
           `Only ${i} items could be added; requested ${itemsToAdd}`,
         );
       }
       const randomIndex = Math.floor(Math.random() * available);
-      await this.addItemsToCartButtons.nth(randomIndex).click();
+      await this.addToCartButton.nth(randomIndex).click();
     }
   }
 
-  async removeItemsFromCart(itemsToRemove: number): Promise<void> {
-    await this.cartIconLink.click();
-    await expect(this.page).toHaveURL(pageURL.CART_PAGE);
-    await expect(this.removeItemsFromCartButtons.first()).toBeVisible();
 
-    for (let i = 0; i < itemsToRemove; i++) {
-      const available = await this.removeItemsFromCartButtons.count();
-      if (available === 0) {
-        throw new Error(
-          `Only ${i} items could be removed; requested ${itemsToRemove}`,
-        );
-      }
-      const randomIndex = Math.floor(Math.random() * available);
-      await this.removeItemsFromCartButtons.nth(randomIndex).click();
+  async getItemsInCart(): Promise<number> {
+    const cartCount = await this.cartIconLink.innerText();
+
+    if (cartCount.trim() === '') {
+      return 0;
+    } else {
+      return Number(cartCount);
     }
+  
   }
 
-  async removeAllItemsFromCart(): Promise<void> {
-    await this.cartIconLink.click();
-    await expect(this.page).toHaveURL(pageURL.CART_PAGE);
 
-    let remaining = await this.removeItemsFromCartButtons.count();
-
-    while (remaining > 0) {
-      await this.removeItemsFromCartButtons.first().click();
-      remaining--;
-      // retrying assertion: waits until the page really shows one fewer item
-      await expect(this.removeItemsFromCartButtons).toHaveCount(remaining);
-    }
+  async selectHamburgerMenuItem(menuItem: string): Promise<void> {
+    await this.hamburgerMenu.click();
+    await this.page.getByRole('button', { name: menuItem}).click();
   }
 
-  async getItemsInCart(): Promise<string | null> {
-    return this.cartIconLink.textContent();
-  }
 }
 
 export { InventoryPage };

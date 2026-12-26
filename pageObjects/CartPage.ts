@@ -26,7 +26,7 @@ class CartPage {
     
     }
 
-    async removeCartItem(product: {name: string; price: string}) : Promise<void> {
+    async removeCartItem(product: {name: string}) : Promise<void> {
         const row = this.cartItemCard.filter({hasText: product.name});
         await row.locator(this.removeButton).click();
     }
@@ -37,6 +37,35 @@ class CartPage {
         await expect(row.locator(this.prodDescription)).toHaveText(product.name);
         await expect(row.locator(this.prodPrice)).toHaveText(product.price);
     }
+
+    async removeItemsFromCart(itemsToRemove: number): Promise<void> {
+
+        await expect(this.removeButton.first()).toBeVisible();
+    
+        for (let i = 0; i < itemsToRemove; i++) {
+          const available = await this.removeButton.count();
+          if (available === 0) {
+            throw new Error(
+              `Only ${i} items could be removed; requested ${itemsToRemove}`,
+            );
+          }
+          const randomIndex = Math.floor(Math.random() * available);
+          await this.removeButton.nth(randomIndex).click();
+        }
+      }
+    
+      async removeAllItemsFromCart(): Promise<void> {
+    
+        await expect(this.removeButton.first()).toBeVisible();
+        let remaining = await this.removeButton.count();
+    
+        while (remaining > 0) {
+          await this.removeButton.first().click();
+          remaining--;
+          // retrying assertion: waits until the page really shows one fewer item
+          await expect(this.removeButton).toHaveCount(remaining);
+        }
+      }
 
 }
 

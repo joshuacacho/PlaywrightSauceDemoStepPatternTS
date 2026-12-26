@@ -13,6 +13,20 @@ export const inventoryImages = {
 
     invalid_images: {
         DOG_SRC_IMG: "/assets/sl-404"
+    },
+
+    button_names: {
+        ADD_TO_CART: "Add to Cart",
+        REMOVE: "Remove"
+    }
+
+};
+
+export const inventoryButtonText = {
+
+    button_names: {
+        ADD_TO_CART: "Add to Cart",
+        REMOVE: "Remove"
     }
 
 };
