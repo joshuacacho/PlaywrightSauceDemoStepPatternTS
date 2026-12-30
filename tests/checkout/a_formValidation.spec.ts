@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
-import { checkoutPage as checkoutData } from '../../test-data/static/checkout';
+import { checkoutPageData } from '../../test-data/static/checkout';
 import { authState } from '../../test-data/static/authStates';
 
 /*
@@ -23,24 +23,24 @@ test('Verify Checkout Cart Information All Fields', async ({ page, inventoryPage
   await test.step('Verify No First Name Field Error Message', async () => {
     await checkoutPage.checkoutStep1FieldValidation('firstName');
     console.log(await checkoutPage.getErrorMessage());
-    await expect(checkoutPage.errorMessage).toHaveText(checkoutData.error_message.firstNameErrorMessage);
+    await expect(checkoutPage.errorMessage).toHaveText(checkoutPageData.error_message.firstNameErrorMessage);
   });
 
   await test.step('Verify No Last Name Field Error Message', async () => {
     await checkoutPage.checkoutStep1FieldValidation('lastName');
     console.log(await checkoutPage.getErrorMessage());
-    await expect(checkoutPage.errorMessage).toHaveText(checkoutData.error_message.lastNameErrorMessage);
+    await expect(checkoutPage.errorMessage).toHaveText(checkoutPageData.error_message.lastNameErrorMessage);
   });
 
   await test.step('Verify No Postal Code Field Error Message', async () => {
     await checkoutPage.checkoutStep1FieldValidation('postalCode');
     console.log(await checkoutPage.getErrorMessage());
-    await expect(checkoutPage.errorMessage).toHaveText(checkoutData.error_message.postalCodeErrorMessage);
+    await expect(checkoutPage.errorMessage).toHaveText(checkoutPageData.error_message.postalCodeErrorMessage);
   });
 
   await test.step('Verify No Fields', async () => {
     await checkoutPage.checkoutStep1FieldValidation('null');
     console.log(await checkoutPage.getErrorMessage());
-    await expect(checkoutPage.errorMessage).toHaveText(checkoutData.error_message.firstNameErrorMessage);
+    await expect(checkoutPage.errorMessage).toHaveText(checkoutPageData.error_message.firstNameErrorMessage);
   });
 });

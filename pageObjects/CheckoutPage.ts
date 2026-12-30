@@ -14,7 +14,7 @@
 
 
 import type { Page, Locator } from '@playwright/test';
-import { checkoutPage } from '../test-data/static/checkout';
+import { checkoutPageData } from '../test-data/static/checkout';
 
 
 // which required field to leave empty; "null" (string, as in the original) leaves all three empty
@@ -50,7 +50,7 @@ class CheckOutPage {
     }
 
     async checkoutStep1FieldValidation(fieldToLeaveEmpty: CheckoutField): Promise<void> {
-        const data = checkoutPage.cp_invalid_user_data;
+        const data = checkoutPageData.cp_invalid_user_data;
 
         await this.resetCheckoutFormFields();
 

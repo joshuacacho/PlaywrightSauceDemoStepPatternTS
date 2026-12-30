@@ -1,4 +1,4 @@
-export const checkoutPage = {
+export const checkoutPageData = {
 
     // invalud user data
    cp_invalid_user_data: {
@@ -16,8 +16,8 @@ export const checkoutPage = {
 };
 
 export const checkoutUserData = {
-  firstName: 'test',
-  lastName: 'test',
+  firstName: 'test first name',
+  lastName: 'test last name',
   postalCode: '92116',
 } as const;
 
