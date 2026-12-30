@@ -18,6 +18,7 @@ class CartPage {
 
     readonly page: Page;
     readonly cartItemCard: Locator;
+    readonly cartIconBadge: Locator;
     readonly prodDescription: Locator;
     readonly prodPrice: Locator;
     readonly removeButton: Locator;
@@ -31,6 +32,7 @@ class CartPage {
         //define items that need to be used to. log in
         
         this.cartItemCard = page.locator(".cart_item");
+        this.cartIconBadge = page.locator(".shopping_cart_badge");
         this.prodDescription = page.locator(".inventory_item_name");
         this.prodPrice = page.locator(".inventory_item_price");
         this.removeButton = page.getByRole('button', { name: 'Remove'});

@@ -2,6 +2,7 @@ import { test, expect } from '../../fixtures';
 import { pageURL } from '../../test-data/static/pageURLs';
 import { authState } from '../../test-data/static/authStates';
 import { checkoutUserData, checkoutPageData } from '../../test-data/static/checkout';
+import { products } from '../../test-data/static/products';
 
 /*
 Problem user checkout (last name can't be filled)
@@ -25,7 +26,7 @@ test("Known bug: problem_user cannot check out because last name does not save",
     })
 
     await test.step("Inventory Page - Add Any Items to Cart", async () => {
-        await inventoryPage.addItemsToCartByName(['Sauce Labs Backpack']);
+        await inventoryPage.addItemsToCartByName([products.backpack.name]);
     })
 
     await test.step("Inventory Page - Select Cart Icon Link", async () => {
