@@ -16,6 +16,7 @@ test("End to End Full Checkout Happy Path", async ( {page , inventoryPage, cartP
 
     await test.step("Navigate to inventory Page", async () => {
         await page.goto(pageURL.INVENTORY_PAGE);
+        await expect(page).toHaveURL(pageURL.INVENTORY_PAGE)
     })
 
     await test.step("Inventory Page - Add specific items to the cart", async () => {

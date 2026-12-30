@@ -2,6 +2,7 @@
 
 export const pageURL = {
 
+     LOG_IN_PAGE: "/",
      INVENTORY_PAGE: "inventory.html", //default page seen after logging in
      CART_PAGE: "cart.html", // cart url seen after selecting cart icon from inventory page
      CHECKOUT_PAGE: "checkout-step-one.html", //checkout page step 1 seen after confirming checkout from cart page

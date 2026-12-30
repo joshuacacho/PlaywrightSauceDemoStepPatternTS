@@ -19,7 +19,6 @@ test('Attempt Direct URL Access via Unauthenticated Access', async ({ page, logi
     // redirected back to the login page (auto-retrying assertion)
     await expect(page).toHaveURL('/');
 
-    const myError = await loginPage.getUnauthenticatedAccessError();
-    expect(myError).toBe(loginData.security_log_in_after_logout.invalidAccessInventoryPage);
+    await expect(loginPage.loginError).toHaveText(loginData.security_log_in_after_logout.invalidAccessInventoryPage);
   });
 });

@@ -21,7 +21,7 @@ test("Reset App State - Resets Cart Icon Count and [Remove from Cart] Button", a
 
     await test.step("Ensure 3 items added to the cart", async () => {
         await expect(inventoryPage.cartIconBadge).toHaveText('3');
-        await expect(cartPage.removeButton).toHaveCount(3); //ensure there are 3 removeitems from cart buttons
+        await expect(cartPage.removeButton).toHaveCount(3); //ensure there are 3 remove items from cart buttons
     })
 
     await test.step("Reset App From Hamburger Menu", async () => {
@@ -46,7 +46,7 @@ test("Reset App State - Resets Cart Icon Count and [Remove from Cart] Button", a
         /*BETTER SOLUTION NOT FLAKY*/
         const totalProducts = await inventoryPage.inventoryItemCard.count();
         // console.log(totalProducts);
-        await expect(cartPage.removeButton).toHaveCount(0);
-        await expect(inventoryPage.addToCartButton).toHaveCount(totalProducts);
+        await expect.soft(cartPage.removeButton).toHaveCount(0);
+        await expect.soft(inventoryPage.addToCartButton).toHaveCount(totalProducts);
     })
 })

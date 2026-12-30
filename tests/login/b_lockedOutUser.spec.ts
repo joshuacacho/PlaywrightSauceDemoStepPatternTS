@@ -26,7 +26,7 @@ test("Verify locked_out_user Remains on Log in Page", async ({
   });
 
   await test.step("Validate locked out user error message", async () => {
-    await expect(loginPage.lockedOutUserError).toHaveText(
+    await expect(loginPage.loginError).toHaveText(
       loginData.locked_out_user_message.lockedOutUserErrorMessage,
     );
     await expect(page).toHaveURL("/");

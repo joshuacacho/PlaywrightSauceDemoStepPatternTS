@@ -27,7 +27,6 @@ test('Standard User Logging with Navigating Back to Log in Page and Selecting Lo
     // back button must not expose the inventory page: user is sent to login
     await expect(page).toHaveURL('/');
 
-    const myError = await loginPage.getUnauthenticatedAccessError();
-    expect(myError).toBe(loginData.security_log_in_after_logout.invalidAccessInventoryPage);
+    await expect(loginPage.loginError).toHaveText(loginData.security_log_in_after_logout.invalidAccessInventoryPage);
   });
 });

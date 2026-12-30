@@ -43,7 +43,7 @@ class LoginPage {
   readonly password: Locator;
   readonly loginButton: Locator;
   readonly loggedOutLogBackInErrorMessage: Locator;
-  readonly lockedOutUserError: Locator;
+  readonly loginError: Locator;
   readonly multiUserError: Locator;
 
   constructor(page: Page) {
@@ -55,7 +55,7 @@ class LoginPage {
     this.password = page.getByRole("textbox", { name: "Password" });
     this.loginButton = page.getByRole("button", { name: "Login" });
     this.loggedOutLogBackInErrorMessage = page.locator("h3[data-test='error']");
-    this.lockedOutUserError = page.locator("h3[data-test='error']");
+    this.loginError = page.locator("h3[data-test='error']");
     this.multiUserError = page.locator("h3[data-test='error']");
   }
 
@@ -123,9 +123,6 @@ async login(username: string, password: string): Promise<void> {
     return this.invalidLoginByField(fieldName);
   }
 
-  async getUnauthenticatedAccessError(): Promise<string | null> {
-    return this.loggedOutLogBackInErrorMessage.textContent();
-  }
 }
 
 export { LoginPage };

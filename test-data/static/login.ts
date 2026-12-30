@@ -123,7 +123,10 @@ export const loginData = {
     },
 
     security_log_in_after_logout: {
-        invalidAccessInventoryPage:  "Epic sadface: You can only access '/inventory.html' when you are logged in."
+        invalidAccessInventoryPage:  "Epic sadface: You can only access '/inventory.html' when you are logged in.",
+        invalidAccessProductPage:  "Epic sadface: You can only access '/inventory-item.html' when you are logged in.",
+        invalidAccessCartPage:  "Epic sadface: You can only access '/cart.html' when you are logged in.",
+        invalidAccessInitialCheckoutPage:  "Epic sadface: You can only access '/checkout-step-one.html' when you are logged in.",
     }
 
 };

@@ -34,7 +34,9 @@ test('error_user lands on the inventory page', async ({ page, inventoryPage }) =
 
 
   await test.step('Go to Invetory Page and Ensure User is On it', async () => {
-     await page.goto(pageURL.INVENTORY_PAGE);
+     
+   await page.goto(pageURL.INVENTORY_PAGE);
+   await expect(page).toHaveURL(pageURL.INVENTORY_PAGE);
 
     await expect(inventoryPage.applogo).toBeVisible();
     await expect(inventoryPage.cartIconLink).toBeVisible();
