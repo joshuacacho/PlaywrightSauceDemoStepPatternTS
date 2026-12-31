@@ -44,7 +44,7 @@ test("Cart keeps its items after a page refresh (badge count, item names and pri
         await expect(page).toHaveURL(pageURL.CART_PAGE);
     })
 
-    await test.step("Cart Page - Validate Card Badge Count Post Refresh", async () => {
+    await test.step("Cart Page - Validate Cart Icon Badge Count Post Refresh", async () => {
         await expect(cartPage.cartIconBadge).toHaveText(String(addedItems));
     })
 
